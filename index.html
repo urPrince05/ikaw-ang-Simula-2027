@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff7f5">
+<title>A New Year With You ❤️</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600&family=Parisienne&display=swap');
+
+:root {
+  --pink: #f4d9d9;
+  --rose: #bd777f;
+  --dark: #49343a;
+  --cream: #fffaf7;
+  --muted: #927c80;
+}
+
+{
+
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+section {
+  padding: 90px 8%;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 500;
+}
+
+.script {
+  font-family: 'Parisienne', cursive;
+  color: var(--rose);
+}
+
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  position: relative;
+  background:
+    radial-gradient(circle at 15% 20%, #f7e2e1, transparent 35%),
+    radial-gradient(circle at 85% 80%, #f2dddd, transparent 35%),
+    var(--cream);
+  padding: 30px;
+}
+
+.hero-tag {
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(55px, 9vw, 105px);
+  line-height: .95;
+  max-width: 850px;
+}
+
+.hero h1 span {
+  display: block;
+  font-family: 'Parisienne', cursive;
+  color: var(--rose);
+  margin-top: 12px;
+}
+
+.hero p {
+  margin-top: 28px;
+  max-width: 450px;
+  line-height: 1.9;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.button {
+  display: inline-block;
+  margin-top: 35px;
+  padding: 15px 30px;
+  background: var(--rose);
+  color: white;
+  text-decoration: none;
+  border-radius: 50px;
+  font-size: 12px;
+  letter-spacing: 1px;
+  transition: .3s;
+  border: none;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--dark);
+  transform: translateY(-3px);
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  color: #dba5aa;
+  opacity: .5;
+  pointer-events: none;
+  animation: floatUp linear forwards;
+  z-index: 0;
+}
+
+@keyframes floatUp {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.container {
+  max-width: 850px;
+  margin: auto;
+  text-align: center;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 10px;
+  color: var(--rose);
+  margin-bottom: 20px;
+}
+
+.section-title {
+  font-size: clamp(40px, 6vw, 65px);
+  margin-bottom: 25px;
+}
+
+.intro {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+}
+
+.letter-section {
+  background: #f8ecea;
+}
+
+.letter {
+  max-width: 700px;
+  margin: 40px auto 0;
+  padding: 45px;
+  background: rgba(255,255,255,.75);
+  border: 1px solid #eedbd9;
+  text-align: left;
+  line-height: 2;
+  font-size: 14px;
+  box-shadow: 0 15px 50px rgba(100,60,70,.05);
+}
+
+.letter p { margin-bottom: 18px; }
+
+.signature {
+  font-family: 'Parisienne', cursive;
+  color: var(--rose);
+  font-size: 35px;
+  margin-top: 20px;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  margin-top: 45px;
+}
+
+.milestone {
+  background: white;
+  padding: 35px 20px;
+  border: 1px solid #f0e1df;
+}
+
+.milestone .date {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 35px;
+  color: var(--rose);
+}
+
+.milestone h3 {
+  font-size: 23px;
+  margin: 12px 0;
+}
+
+.milestone p {
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.gallery-section {
+  background: #fff;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 40px;
+}
+
+.photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  background: #f5e5e3;
+  overflow: hidden;
+  border-radius: 3px;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.photo-placeholder {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  color: var(--rose);
+  gap: 10px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 19px;
+}
+
+.photo-placeholder span { font-size: 30px; }
+
+.upload-area {
+  margin-top: 25px;
+}
+
+.upload-area input {
+  max-width: 100%;
+  padding: 10px;
+  border: 1px solid #e8cece;
+  border-radius: 8px;
+  background: white;
+  font-family: inherit;
+}
+
+.countdown-section {
+  background: #f8ecea;
+}
+
+.countdown {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  margin-top: 35px;
+}
+
+.time-box strong {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  color: var(--rose);
+}
+
+.time-box span {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--muted);
+}
+
+.final-section {
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: var(--cream);
+}
+
+.final-section h2 {
+  font-size: clamp(45px, 8vw, 85px);
+  line-height: 1.1;
+}
+
+.final-section p {
+  color: var(--muted);
+  line-height: 2;
+  margin-top: 25px;
+  max-width: 500px;
+  font-size: 14px;
+}
+
+footer {
+  text-align: center;
+  padding: 25px;
+  font-size: 11px;
+  color: var(--muted);
+  background: #f8ecea;
+}
+
+@media(max-width: 600px) {
+  section { padding: 75px 6%; }
+  .letter { padding: 25px; }
+  .timeline { grid-template-columns: 1fr; }
+  .gallery { grid-template-columns: repeat(2, 1fr); }
+  .countdown { gap: 15px; }
+  .time-box strong { font-size: 35px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- WELCOME -->
+<section class="hero">
+  <div class="hero-tag">A little something for you</div>
+
+  <h1>
+    A New Year
+    <span>With You</span>
+  </h1>
+
+  <p>
+    Out of all the things this year brought into my life,
+    meeting you will always be one of my favorites.
+  </p>
+
+  <a href="#letter" class="button">A LETTER FOR YOU ♡</a>
+</section>
+
+<!-- LOVE LETTER -->
+<section class="letter-section" id="letter">
+  <div class="container">
+    <div class="eyebrow">A little reminder</div>
+    <h2 class="section-title">To My Love</h2>
+
+    <div class="letter">
+      <p>Hi, love. ❤️</p>
+
+      <p>
+        As we welcome another year, I just want to take a moment
+        to tell you how grateful I am that our paths crossed.
+        If someone had told me before that I would meet someone
+        as special as you this year, I probably wouldn't have
+        imagined just how much you would mean to me.
+      </p>
+
+      <p>
+        2026 gave me a lot of experiences, lessons, and memories,
+        but one of the most beautiful things it gave me was you.
+        I'm truly blessed to have met you, to know you, and to
+        have the chance to love you.
+      </p>
+
+      <p>
+        I know that a new year doesn't mean everything will
+        suddenly become perfect. We will still have difficult
+        days, misunderstandings, and moments when things aren't
+        easy. But I hope we continue choosing each other,
+        understanding each other, and growing together.
+      </p>
+
+      <p>
+        I don't know everything that 2027 has waiting for us,
+        but I know one thing: I'm happy that I get to welcome
+        it with you. I want more ordinary days, random food trips,
+        laughter, little adventures, and memories that we can
+        look back on someday.
+      </p>
+
+      <p>
+        Thank you for being part of my life, love. I hope you
+        never forget how special you are to me. No matter how
+        many years pass, I hope I never stop finding reasons
+        to appreciate you.
+      </p>
+
+      <p>
+        Here's to another year of us, and hopefully many more
+        years after this.
+      </p>
+
+      <p>I love you, love. Always. ❤️</p>
+
+      <div class="signature">Yours, always.</div>
+    </div>
+  </div>
+</section>
+
+<!-- OUR BEGINNING -->
+<section>
+  <div class="container">
+    <div class="eyebrow">Where our story began</div>
+    <h2 class="section-title">Two Special Dates</h2>
+
+    <p class="intro">
+      Some dates become more than just numbers on a calendar.
+      They become memories we carry in our hearts.
+    </p>
+
+    <div class="timeline">
+      <div class="milestone">
+        <div class="date">01.12.2026</div>
+        <h3>The Day We Met</h3>
+        <p>
+          The beginning of a story I never knew would become
+          so important to me.
+        </p>
+      </div>
+
+      <div class="milestone">
+        <div class="date">07.12.2026</div>
+        <h3>Our Official Beginning</h3>
+        <p>
+          The day our little story became something
+          we could officially call ours.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO GALLERY -->
+<section class="gallery-section">
+  <div class="container">
+    <div class="eyebrow">Little pieces of us</div>
+    <h2 class="section-title">Our Memories</h2>
+
+    <p class="intro">
+      Every picture holds a moment. Every moment
+      is another reason to smile.
+    </p>
+
+    <div class="gallery" id="gallery">
+      <div class="photo">
+        <div class="photo-placeholder">
+          <span>♡</span> Our first memory
+        </div>
+      </div>
+
+      <div class="photo">
+        <div class="photo-placeholder">
+          <span>♡</span> A favorite day
+        </div>
+      </div>
+
+      <div class="photo">
+        <div class="photo-placeholder">
+          <span>♡</span> Just us
+        </div>
+      </div>
+    </div>
+
+    <div class="upload-area">
+      <p class="intro">Add your favorite pictures together:</p>
+      <input type="file" id="photoUpload" accept="image/*" multiple>
+    </div>
+  </div>
+</section>
+
+<!-- NEW YEAR -->
+<section class="countdown-section">
+  <div class="container">
+    <div class="eyebrow">A fresh beginning</div>
+    <h2 class="section-title">Hello, 2027.</h2>
+
+    <p class="intro" id="countdownMessage">
+      Counting down to another beautiful chapter.
+    </p>
+
+    <div class="countdown">
+      <div class="time-box">
+        <strong id="days">00</strong>
+        <span>Days</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="hours">00</strong>
+        <span>Hours</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="minutes">00</strong>
+        <span>Minutes</span>
+      </div>
+
+      <div class="time-box">
+        <strong id="seconds">00</strong>
+        <span>Seconds</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL MESSAGE -->
+<section class="final-section">
+  <div class="container">
+    <div class="eyebrow">One last thing, love</div>
+
+    <h2>
+      My favorite part
+      <span class="script">is having you.</span>
+    </h2>
+
+    <p>
+      If I could ask for one thing this new year,
+      it would be more time with you, more memories
+      to make, and more reasons to fall in love
+      with you every single day.
+    </p>
+
+    <p class="script" style="font-size:35px;color:var(--rose)">
+      Happy New Year, love. ❤️
+    </p>
+
+    <p>
+      Here's to us, Dianne.
+    </p>
+  </div>
+</section>
+
+<footer>
+  Made with love, just for Dianne. ♡
+  <br><br>
+  Our little beginning · 2026 — Forever
+</footer>
+
+<script>
+// FLOATING HEARTS
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = Math.random() > .5 ? '♡' : '♥';
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (12 + Math.random() * 15) + 'px';
+  heart.style.animationDuration = (7 + Math.random() * 7) + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 15000);
+}
+
+setInterval(createHeart, 900);
+
+// NEW YEAR COUNTDOWN
+function updateCountdown() {
+  const target = new Date('2027-01-01T00:00:00+08:00');
+  const now = new Date();
+  const difference = target - now;
+
+  if (difference <= 0) {
+    document.getElementById('days').textContent = '00';
+    document.getElementById('hours').textContent = '00';
+    document.getElementById('minutes').textContent = '00';
+    document.getElementById('seconds').textContent = '00';
+
+    document.getElementById('countdownMessage').textContent =
+      'Happy New Year 2027! Here is to another chapter together. ❤️';
+
+    return;
+  }
+
+  document.getElementById('days').textContent =
+    Math.floor(difference / 86400000).toString().padStart(2, '0');
+
+  document.getElementById('hours').textContent =
+    Math.floor((difference / 3600000) % 24).toString().padStart(2, '0');
+
+  document.getElementById('minutes').textContent =
+    Math.floor((difference / 60000) % 60).toString().padStart(2, '0');
+
+  document.getElementById('seconds').textContent =
+    Math.floor((difference / 1000) % 60).toString().padStart(2, '0');
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// PHOTO UPLOAD PREVIEW
+const upload = document.getElementById('photoUpload');
+const gallery = document.getElementById('gallery');
+
+upload.addEventListener('change', function(event) {
+  const files = Array.from(event.target.files);
+
+  files.forEach(file => {
+    if (!file.type.startsWith('image/')) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+      const photo = document.createElement('div');
+      photo.className = 'photo';
+
+      const img = document.createElement('img');
+      img.src = e.target.result;
+      img.alt = 'A special memory together';
+
+      photo.appendChild(img);
+      gallery.appendChild(photo);
+    };
+
+    reader.readAsDataURL(file);
+  });
+});
+</script>
+
+</body>
+</html>
